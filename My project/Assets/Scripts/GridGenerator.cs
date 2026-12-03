@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
@@ -8,11 +9,42 @@ public class NewMonoBehaviourScript : MonoBehaviour
     public int columns = 3;
     public float spacing = 2f;
     public float adjustment = 2f;
+    public float SpaceForce = 5f;
     void Start()
     {
         GenerateGrid();
     }
 
+    void Update()
+    {
+        Boooom();
+    }
+
+    void Boooom()
+    {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            foreach (Transform child in transform)
+            {
+                Rigidbody rb = child.GetComponent<Rigidbody>();
+                if (rb != null)
+                {
+                    Vector3[] directions =
+                    {
+                        Vector3.right,
+                        Vector3.left,
+                        Vector3.forward,
+                        Vector3.back
+                    };
+                    
+                int DIndex = Random.Range(0, directions.Length);
+                //rb.AddForce(Vector3.up * SpaceForce, ForceMode.Impulse);
+                rb.AddForce(directions[DIndex] * SpaceForce, ForceMode.Impulse);
+            }
+            }
+        }
+    }
+    
     void GenerateGrid()
     {
         for (int x = 0; x < columns; x++)
