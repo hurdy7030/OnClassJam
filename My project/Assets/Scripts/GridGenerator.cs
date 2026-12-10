@@ -24,23 +24,25 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            foreach (Transform child in transform)
+            string[] tags = { "Cube", "Sphere", "Capsule" ,"Hat"};
+
+            foreach (string tag in tags)
             {
-                Rigidbody rb = child.GetComponent<Rigidbody>();
-                if (rb != null)
+                foreach (GameObject block in GameObject.FindGameObjectsWithTag(tag))
                 {
+                    Rigidbody rb = block.GetComponent<Rigidbody>();
+                    if (rb == null) continue;
+
                     Vector3[] directions =
                     {
-                        Vector3.right,
-                        Vector3.left,
-                        Vector3.forward,
-                        Vector3.back
+                        Vector3.right, Vector3.left, Vector3.forward, Vector3.back
                     };
-                    
-                int DIndex = Random.Range(0, directions.Length);
-                //rb.AddForce(Vector3.up * SpaceForce, ForceMode.Impulse);
-                rb.AddForce(directions[DIndex] * SpaceForce, ForceMode.Impulse);
-            }
+
+                    rb.AddForce(
+                        directions[Random.Range(0, directions.Length)] * SpaceForce,
+                        ForceMode.Impulse
+                    );
+                }
             }
         }
     }

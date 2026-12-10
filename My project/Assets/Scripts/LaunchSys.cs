@@ -10,12 +10,13 @@ public class LaunchSys : MonoBehaviour
     {
         BallA,
         BallB,
-        BallC
+        BallC,
+        BallD
     };
     public GameObject PrefabA;
     public GameObject PrefabB;
     public GameObject PrefabC;
-    
+    public GameObject PrefabD;
     //private GameManager  gameManager;
 
 
@@ -37,7 +38,7 @@ public class LaunchSys : MonoBehaviour
     
  public void SpawnRandomBall()
     {
-        BallType randomType = (BallType)Random.Range(0, 3);
+        BallType randomType = (BallType)Random.Range(0, 4);
         GameObject selectedPrefab = null;
 
         if (randomType == BallType.BallA)
@@ -52,7 +53,10 @@ public class LaunchSys : MonoBehaviour
         {
             selectedPrefab = PrefabC;
         }
-
+        else if (randomType == BallType.BallD)
+        {
+            selectedPrefab = PrefabD;
+        }
         if (selectedPrefab == null)
         {
             return;

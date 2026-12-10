@@ -54,11 +54,11 @@ public class UIManager : MonoBehaviour
 
     void UpdateUI()
     {
-        cubeText.text = maxCubeSize.ToString("F2");
-        sphereText.text = maxSphereSize.ToString("F2");
-        capsuleText.text = maxCapsuleSize.ToString("F2");
-        hatText.text = maxHatSize.ToString("F2");
+        cubeText.text = maxCubeSize.ToString("F1");
+        sphereText.text = maxSphereSize.ToString("F1");
+        capsuleText.text = maxCapsuleSize.ToString("F1");
+        hatText.text = maxHatSize.ToString("F1");
 
-        scoreText.text = "Your Score: " + score.ToString("F2");
+        scoreText.text = score.ToString("F1");
     }
 }

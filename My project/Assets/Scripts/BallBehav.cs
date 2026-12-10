@@ -84,7 +84,7 @@ public class BallBehav : MonoBehaviour
             if (Physics.Raycast(mouseCameraRay, out mouseRaycastHit)
                 && mouseRaycastHit.collider.gameObject == gameObject)
             {
-                forceDirection = (transform.position - mouseRaycastHit.point).normalized;
+                forceDirection = (mouseRaycastHit.collider.bounds.center - mouseRaycastHit.point).normalized;
                 
                 rb.isKinematic = false;
 
@@ -112,7 +112,7 @@ public class BallBehav : MonoBehaviour
                 if(mouseRaycastHit.collider.gameObject == this.gameObject)
                 {
                     //push the ball away from the position where the raycast hit it
-                    forceDirection = (transform.position - mouseRaycastHit.point).normalized;
+                    forceDirection = (mouseRaycastHit.collider.bounds.center - mouseRaycastHit.point).normalized;
                 }
             }
             holdDuration = Mathf.Clamp(Time.time - pressStartTime, 0f, FMaxTime);
