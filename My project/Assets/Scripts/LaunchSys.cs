@@ -57,10 +57,7 @@ public class LaunchSys : MonoBehaviour
         {
             selectedPrefab = PrefabD;
         }
-        if (selectedPrefab == null)
-        {
-            return;
-        }
+        
         GameObject ball = Instantiate(selectedPrefab, transform.position, Quaternion.identity);
         BallBehav ballScript = ball.GetComponent<BallBehav>();
         ballScript.launchSys = this;

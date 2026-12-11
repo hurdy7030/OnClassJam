@@ -6,8 +6,8 @@ public class BlockMerge : MonoBehaviour
     public GameObject mergePrefab;
     //public float scaleMultiplier = 1.5f;
     private bool isMerging = false;
-    public float maxSize;
-    public GameObject biggestHat;
+    //public float maxSize;
+    //public GameObject biggestHat;
     public float mergeImpulse = 10f;
     void Update()
     {

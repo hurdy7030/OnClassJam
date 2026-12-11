@@ -31,7 +31,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 foreach (GameObject block in GameObject.FindGameObjectsWithTag(tag))
                 {
                     Rigidbody rb = block.GetComponent<Rigidbody>();
-                    if (rb == null) continue;
 
                     Vector3[] directions =
                     {
